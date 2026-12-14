@@ -96,6 +96,7 @@ body{position:relative;z-index:0}
 
 <main id="lyrics"></main>
 
+ 
 <main>
  <section class="gav">
   <h2>🧍‍♂️ מד-מולדוביות לאומי</h2>
@@ -127,7 +128,7 @@ document.getElementById('lyrics').innerHTML=song.map(([t,l])=>{
  const tag=t==="v"?`בית ${++v}`:"פזמון 🎶";
  return `<section class="${t==="v"?"verse":"chorus"}"><span class="tag">${tag}</span>${l.map((x,i)=>`<p>${mode==="chords"?`<span class="ch">${(t==="v"?VC:CC)[i%(t==="v"?6:4)].split(" ").join(" &nbsp;&nbsp;&nbsp; ")}</span><br>`:""}${x}</p>`).join("")}</section>`;
 }).join("");}
-render();
+render();   
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=e=>{e.stopPropagation();mode=b.dataset.t;
  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
  document.getElementById('chordInfo').hidden=mode!=="chords";render()});
